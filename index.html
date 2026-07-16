@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Happy Birthday Harshitha 💗</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Pacifico&display=swap');
+*{box-sizing:border-box}body{margin:0;font-family:'Baloo 2',sans-serif;background:linear-gradient(135deg,#fff1f7,#f3e8ff,#fff8e8);color:#63334d;overflow-x:hidden}
+.screen{min-height:100vh;display:none;align-items:center;justify-content:center;text-align:center;padding:28px;position:relative;overflow:hidden}.screen.active{display:flex;animation:fade .7s}
+.card{width:min(720px,94vw);background:rgba(255,255,255,.82);backdrop-filter:blur(12px);border:2px solid #fff;border-radius:32px;padding:30px;box-shadow:0 20px 60px #d884a53b;position:relative;z-index:2}
+h1{font-family:Pacifico,cursive;color:#f05f9b;font-size:clamp(2.3rem,8vw,5rem);margin:.2em 0}h2{font-size:clamp(1.7rem,5vw,2.7rem);margin:.3em}p{font-size:1.15rem;line-height:1.7}
+button{border:0;background:linear-gradient(135deg,#ff75ad,#a875ff);color:white;padding:15px 25px;border-radius:999px;font:700 1.05rem 'Baloo 2';cursor:pointer;box-shadow:0 8px 24px #d968a65c;transition:.25s}button:hover{transform:translateY(-3px) scale(1.03)}
+.hero{width:min(330px,80vw);border-radius:25px;box-shadow:0 12px 35px #c96d9638;margin:15px}
+.float{position:absolute;animation:up 8s linear infinite;opacity:.65;font-size:28px}.music{position:fixed;right:15px;top:15px;z-index:20}
+.cake{font-size:100px;cursor:pointer;display:inline-block;animation:bounce 1.4s infinite}.note{background:#fff4fa;border-radius:24px;padding:22px;margin:20px 0}
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:50}.small{font-size:.9rem;opacity:.75}
+@keyframes fade{from{opacity:0;transform:scale(.97)}to{opacity:1}}@keyframes bounce{50%{transform:translateY(-10px)}}@keyframes up{from{transform:translateY(110vh) rotate(0)}to{transform:translateY(-20vh) rotate(360deg)}}
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<button class="music" onclick="toggleMusic()">🎵 Music</button>
+
+<section class="screen active"><div class="card">
+<div style="font-size:70px">🎁💗</div><h2>Heyyy! 👀💕</h2><p>Someone very special has a little surprise waiting...</p>
+<button onclick="start()">Open Your Surprise ✨</button></div></section>
+
+<section class="screen"><div class="card">
+<img class="hero" src="sister-brother.jpg" alt="Sister and brother">
+<h2>Hiiiii Harshitha! 🥺💗</h2><p>Guess whatttt? Today is definitely not an ordinary day...</p>
+<button onclick="next()">👀 Who could it be?</button></div></section>
+
+<section class="screen"><div class="card">
+<div style="font-size:65px">🎈🎊🎂🎊🎈</div><h1>It's Youuuu!</h1><h2>HAPPY BIRTHDAY, HARSHITHA! 💗</h2>
+<p>Another year of being amazing, cute, crazy and absolutely unforgettable! ✨</p>
+<button onclick="celebrate();next()">💌 There's More...</button></div></section>
+
+<section class="screen"><div class="card">
+<h2>📸 A Little Memory of Us</h2><img class="hero" src="sister-brother.jpg" alt="Our memory">
+<p>Every little moment becomes a beautiful memory when I get to share it with my sister. 💕</p>
+<button onclick="next()">Read My Message 💌</button></div></section>
+
+<section class="screen"><div class="card">
+<h2>A Little Message for You 💌</h2><div class="note"><p>Dear Harshitha,<br><br>
+You are not just my sister — you're my built-in best friend, my partner in craziness, and sometimes the person who annoys me the most 😂💕.<br><br>
+No matter how much we fight or tease each other, you'll always be one of the most important people in my life. I hope this new year brings you unlimited happiness, beautiful memories, success, peace, and everything your heart wishes for.<br><br>
+Never stop being the wonderful person you are. Happy Birthday, Harshitha! 🎂🎀<br><b>Love you loads! 💗</b></p></div>
+<button onclick="next()">🎂 Time for Cake!</button></div></section>
+
+<section class="screen"><div class="card">
+<h2>Waittttt! ✋👀</h2><p>You can't leave without cutting your birthday cake!</p>
+<div class="cake" onclick="cutCake()">🎂</div><p id="cakeText" class="small">Tap the cake to cut it!</p>
+<button id="lastBtn" style="display:none" onclick="next()">💗 One Last Surprise</button></div></section>
+
+<section class="screen"><div class="card">
+<div style="font-size:70px">🧸💞🧸</div><h1>Happy Birthday!</h1><h2>Harshitha 🎀🎂</h2>
+<p>May your life always be filled with happiness 💗, beautiful memories ✨, unlimited laughter 😂, peace 🌸, success 🎯 and people who truly love you 🫶.</p>
+<img class="hero" src="sister-brother.jpg" alt="Sister and brother">
+<h2>Love you forever, Harshitha! 💗</h2><button onclick="location.reload()">🔁 Relive the Surprise</button></div></section>
+
+<div id="player" style="position:fixed;width:1px;height:1px;overflow:hidden;left:-10px"></div>
+<script>
+let i=0,screens=[...document.querySelectorAll('.screen')],player,playing=false;
+function next(){screens[i].classList.remove('active');i=Math.min(i+1,screens.length-1);screens[i].classList.add('active')}
+function start(){next();loadYT()}
+function loadYT(){let s=document.createElement('script');s.src='https://www.youtube.com/iframe_api';document.body.appendChild(s)}
+function onYouTubeIframeAPIReady(){player=new YT.Player('player',{height:'1',width:'1',videoId:'Q2mHI8mUhu8',playerVars:{autoplay:1,loop:1,playlist:'Q2mHI8mUhu8'},events:{onReady:e=>{e.target.playVideo();playing=true}}})}
+function toggleMusic(){if(!player)return loadYT();playing?player.pauseVideo():player.playVideo();playing=!playing}
+function cutCake(){document.querySelector('.cake').textContent='🍰';document.getElementById('cakeText').innerHTML='YAYYYYY! 🎉 Cake successfully destroyed! 😂🎂';document.getElementById('lastBtn').style.display='inline-block';celebrate()}
+function celebrate(){
+let c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+let p=Array.from({length:150},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,r:3+Math.random()*7,v:2+Math.random()*6,a:Math.random()*6.28}));
+let n=0;(function draw(){x.clearRect(0,0,c.width,c.height);p.forEach(q=>{q.y+=q.v;q.x+=Math.sin(q.a+=.05)*2;x.fillStyle=`hsl(${Math.random()*360},80%,65%)`;x.fillRect(q.x,q.y,q.r,q.r*1.8)});if(n++<180)requestAnimationFrame(draw);else x.clearRect(0,0,c.width,c.height)})()}
+for(let j=0;j<18;j++){let e=document.createElement('span');e.className='float';e.textContent=['💗','✨','🎀','💕'][j%4];e.style.left=Math.random()*100+'vw';e.style.animationDelay=Math.random()*8+'s';document.body.appendChild(e)}
+</script>
+</body></html>
